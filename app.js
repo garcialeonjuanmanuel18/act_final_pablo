@@ -13,3 +13,17 @@ document.getElementById('analizar_estados').addEventListener('click', function()
     }
 });
 });
+
+document.getElementById('resaltar_urgentes').addEventListener('click', function() {
+    // Seleccionamos las filas
+    const filas = document.querySelectorAll('#tabla_incidencias tr');
+    
+    filas.forEach(function(fila) {
+        // Seleccionamos fila a fila
+        if(fila.textContent.includes('Alta')) {
+            // Agregamos la clase 'urgente' a la fila
+            fila.classList.add('urgente');
+        }
+        if(fila.('')) {
+    });
+});
