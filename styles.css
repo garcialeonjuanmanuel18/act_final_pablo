@@ -9,3 +9,21 @@
 .seleccionado{
     background-color: #ffb84d;
 }
+
+#tarjetas_incidencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tarjeta {
+    border: 1px solid black;
+    padding: 15px;
+    width: 220px;
+    border-radius: 8px;
+    background-color: #f2f2f2;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}

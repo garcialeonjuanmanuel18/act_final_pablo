@@ -67,3 +67,99 @@ document.getElementById('restaurar_tabla').addEventListener('click', function() 
         fila.classList.remove('resuelta', 'urgente', 'seleccionado');
     });
 });
+
+
+let siguienteId = 1; // Variable para llevar el seguimiento de cada incidencia
+
+
+// Seleccionamos el formulario
+const formulario = document.getElementById('formulario_incidencias');//se puede hacer con el id del botón tb
+formulario.addEventListener('submit', function(event) { //event es el conjuto de datos del formulario al hacer submit, podemos llamarlo como queramos
+event.preventDefault(); // Evitamos que se recargue la página al enviar el formulario
+
+const descripcion = document.getElementById('descripcion').value;
+const ubicacion = document.getElementById('ubicacion').value;
+
+const prioridad = document.querySelector('input[name="prioridad"]:checked').value;
+
+const estado = document.querySelector('input[name="estado"]:checked').value;
+
+const incidencia = { //creamos la incidencia como un objeto con sus propiedades
+    id: siguienteId,
+    descripcion: descripcion,
+    ubicacion: ubicacion,
+    prioridad: prioridad,
+    estado: estado
+};
+//aumentamos el id
+siguienteId++;
+
+//creamos una fila
+const fila = document.createElement('tr');
+//le asignamos un atributo data-id con el id que le acabamos de dar a la incidencia
+fila.setAttribute('data-id', incidencia.id);//esto es para luego relacionar la fila con su tarjeta
+
+function crearCelda(texto) {
+    const celda = document.createElement('td'); //creamos la celda
+
+    celda.appendChild(document.createTextNode(texto)); //le añadimos el texto que le pasamos como argumento
+
+    return celda;
+}
+const celdaDescripcion = crearCelda(incidencia.descripcion);
+const celdaUbicacion = crearCelda(incidencia.ubicacion);
+const celdaPrioridad = crearCelda(incidencia.prioridad);
+const celdaEstado = crearCelda(incidencia.estado);
+
+fila.appendChild(celdaDescripcion);
+fila.appendChild(celdaUbicacion);
+fila.appendChild(celdaPrioridad);
+fila.appendChild(celdaEstado);
+
+document.querySelector('#tabla_incidencias tbody').appendChild(fila);
+
+const tarjeta = document.createElement('div');
+
+tarjeta.classList.add('tarjeta');
+
+tarjeta.setAttribute('data-id', incidencia.id);
+
+const titulo = document.createElement('h3');
+
+titulo.appendChild(document.createTextNode(incidencia.descripcion));
+
+
+const textoUbicacion = document.createElement('p');
+textoUbicacion.appendChild(
+    document.createTextNode('Ubicación: ' + incidencia.ubicacion)
+);
+
+const textoPrioridad = document.createElement('p');
+textoPrioridad.appendChild(
+    document.createTextNode('Prioridad: ' + incidencia.prioridad)
+);
+
+const textoEstado = document.createElement('p');
+textoEstado.appendChild(
+    document.createTextNode('Estado: ' + incidencia.estado)
+);
+
+tarjeta.appendChild(titulo);
+tarjeta.appendChild(textoUbicacion);
+tarjeta.appendChild(textoPrioridad);
+tarjeta.appendChild(textoEstado);
+
+document.getElementById('tarjetas_incidencias').appendChild(tarjeta);
+
+formulario.reset();
+
+
+
+
+
+
+
+
+
+
+});

@@ -64,7 +64,7 @@
     <button id="restaurar_tabla">Restaurar tabla</button>
 
     <h2>Formulario de Incidencias</h2>
-    <form>
+    <form id="formulario_incidencias">
         <p>
             <label for="descripcion">Descripción de la incidencia:</label>
             <input type="text" id="descripcion" name="descripcion" required>
@@ -75,23 +75,26 @@
         </p>
         <p>
             <label for="prioridad">Prioridad:</label>
-            <input type="radio" id="prioridad" name="prioridad" value="Alta" required>
+            <input type="radio" id="alta" name="prioridad" value="Alta" required>
             <label for="prioridad">Alta</label>
-            <input type="radio" id="prioridad" name="prioridad" value="Media" required>
+            <input type="radio" id="media" name="prioridad" value="Media" required>
             <label for="prioridad">Media</label>
-            <input type="radio" id="prioridad" name="prioridad" value="Baja" required>
+            <input type="radio" id="baja" name="prioridad" value="Baja" required>
             <label for="prioridad">Baja</label>
         </p>
         <p>
             <label for="estado">Estado:</label>
-            <input type="radio" id="estado" name="estado" value="Pendiente" required>
+            <input type="radio" id="pendiente" name="estado" value="Pendiente" required>
             <label for="estado">Pendiente</label>
-            <input type="radio" id="estado" name="estado" value="Resuelta" required>
+            <input type="radio" id="resuelta" name="estado" value="Resuelta" required>
             <label for="estado">Resuelta</label>
         </p>
         <p>
             <input type="submit" id="registrar_incidencia" value="Registrar incidencia" required>
         </p>
     </form>
+
+    <h2>Tarjetas de Incidencias</h2>
+    <div id="tarjetas_incidencias"></div>
 </body>
 </html>
