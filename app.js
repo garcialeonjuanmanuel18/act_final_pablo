@@ -163,3 +163,81 @@ formulario.reset();
 
 
 });
+
+
+function generarTarjetaIncidencia(objetoDatos) {
+
+    // Crear el contenedor de la tarjeta
+    const tarjeta = document.createElement('div');
+    tarjeta.classList.add('tarjeta');
+
+    tarjeta.setAttribute('data-id', objetoDatos.id);
+
+    // Crear el título
+    const titulo = document.createElement('h3');
+    titulo.appendChild(
+        document.createTextNode(objetoDatos.descripcion)
+    );
+
+    // Crear el párrafo de ubicación
+    const textoUbicacion = document.createElement('p');
+    textoUbicacion.appendChild(
+        document.createTextNode('Ubicación: ' + objetoDatos.ubicacion)
+    );
+
+    // Crear el párrafo de prioridad
+    const textoPrioridad = document.createElement('p');
+    textoPrioridad.appendChild(
+        document.createTextNode('Prioridad: ' + objetoDatos.prioridad)
+    );
+
+    // Crear el párrafo de estado
+    const textoEstado = document.createElement('p');
+    textoEstado.appendChild(
+        document.createTextNode('Estado: ' + objetoDatos.estado)
+    );
+
+    // Crear el botón
+    const botonResolver = document.createElement('button');
+    botonResolver.appendChild(
+        document.createTextNode('Marcar como resuelta')
+    );
+
+    // Introducir todos los elementos en la tarjeta
+    tarjeta.appendChild(titulo);
+    tarjeta.appendChild(textoUbicacion);
+    tarjeta.appendChild(textoPrioridad);
+    tarjeta.appendChild(textoEstado);
+    tarjeta.appendChild(botonResolver);
+
+    // Devolver la tarjeta
+    return tarjeta;
+}
+
+const filasIniciales = document.querySelectorAll('#tabla_incidencias tbody tr');
+
+const tarjetas = document.getElementById('tarjetas_incidencias');
+
+let siguienteId = 1;
+
+filasIniciales.forEach(function(fila) {
+
+    const celdas = fila.querySelectorAll('td');
+
+    const incidencia = {
+        id: siguienteId,
+        descripcion: celdas[0].textContent,
+        ubicacion: celdas[1].textContent,
+        prioridad: celdas[2].textContent,
+        estado: celdas[3].textContent
+    };
+
+    siguienteId++;
+
+    fila.setAttribute('data-id', incidencia.id);
+
+    const tarjeta = generarTarjetaIncidencia(incidencia);
+
+    tarjetas.appendChild(tarjeta);
+
+});
